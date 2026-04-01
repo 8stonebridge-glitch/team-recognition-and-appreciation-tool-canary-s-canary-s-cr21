@@ -6,13 +6,13 @@ import { api } from "@/convex/_generated/api";
 import { useAuth } from "@clerk/nextjs";
 import { useState, useEffect } from "react";
 
-export default function Manage ApplicationPage() {
+export default function ManageApplicationPage() {
   const { orgId, userId } = useAuth();
   const current = useQuery(
-    api.manage-application.queries.get,
+    api["manage-application"].queries.get,
     orgId && userId ? { orgId, userId } : "skip"
   );
-  const save = useMutation(api.manage-application.mutations.save);
+  const save = useMutation(api["manage-application"].mutations.save);
 
   const [theme, setTheme] = useState("system");
   const [emailNotifications, setEmailNotifications] = useState(true);
