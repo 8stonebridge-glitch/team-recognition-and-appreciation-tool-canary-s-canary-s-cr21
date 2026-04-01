@@ -20,75 +20,60 @@ export default function CreateShoutoutCreateShoutoutPage() {
     return <div className="p-6 text-muted-foreground">Select an organization to continue.</div>;
   }
 
-const [recipient, setRecipient] = useState('');
-const [message, setMessage] = useState('');
-const [isSubmitting, setIsSubmitting] = useState(false);
-const [error, setError] = useState('');
+  const [recipient, setRecipient] = useState('');
+  const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
-<form onSubmit={handleSubmit}>
-  <div>
-    <label htmlFor="recipient">Recipient</label>
-    <input
-      id="recipient"
-      type="text"
-      value={recipient}
-      onChange={(e) => setRecipient(e.target.value)}
-      required
-    />
-  </div>
-  <div>
-    <label htmlFor="message">Message</label>
-    <textarea
-      id="message"
-      value={message}
-      onChange={(e) => setMessage(e.target.value)}
-      required
-    />
-  </div>
-  <button type="submit" disabled={isSubmitting}>
-    {isSubmitting ? 'Submitting...' : 'Submit'}
-  </button>
-  {error && <div className="error">{error}</div>}
-</form>
-const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-  event.preventDefault();
-  
-  if (!orgId || !userId) {
-    setError("User not authenticated");
-    return;
-  }
-  setIsSubmitting(true);
-  try {
-    const formData = new FormData(event.currentTarget);
-    const title = formData.get("title") as string;
-    await api.create_shoutout.mutations.create({
-      title,
-      orgId,
-      createdBy: userId,
-    });
-    router.push("/create-shoutout");
-  } catch (error) {
-    setError("Failed to create shoutout");
-  } finally {
-    setIsSubmitting(false);
-  }
-};
-function validateForm(data: { title: string; message: string; recipient: string; }): { valid: boolean; errors: Record<string, string> } {
-  const errors: Record<string, string> = {};
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    
+    if (!orgId || !userId) {
+      setError("User not authenticated");
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      const formData = new FormData(event.currentTarget);
+      const title = formData.get("title") as string;
+      await api.create_shoutout.mutations.create({
+        title,
+        orgId,
+        createdBy: userId,
+      });
+      router.push("/create-shoutout");
+    } catch (error) {
+      setError("Failed to create shoutout");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-  if (!data.title.trim()) {
-    errors.title = "Title is required.";
-  }
-
-  if (!data.message.trim()) {
-    errors.message = "Message is required.";
-  }
-
-  if (!data.recipient.trim()) {
-    errors.recipient = "Recipient is required.";
-  }
-
-  const valid = Object.keys(errors).length === 0;
-  return { valid, errors };
-}
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label htmlFor="recipient">Recipient</label>
+        <input
+          id="recipient"
+          type="text"
+          value={recipient}
+          onChange={(e) => setRecipient(e.target.value)}
+          required
+        />
+      </div>
+      <div>
+        <label htmlFor="message">Message</label>
+        <textarea
+          id="message"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          required
+        />
+      </div>
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Submitting...' : 'Submit'}
+      </button>
+      {error && <div className="error">{error}</div>}
+    </form>
+  );
 }

@@ -37,7 +37,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
               <p>{feature.description}</p>
-              <Button as="a" href={feature.route} className="mt-2">
+              <Button href={feature.route} className="mt-2">
                 Go to {feature.name}
               </Button>
             </CardContent>

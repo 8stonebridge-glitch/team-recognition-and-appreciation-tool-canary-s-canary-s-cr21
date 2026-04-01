@@ -18,7 +18,12 @@ export default function ListShoutoutsListShoutoutsPage() {
     return <div className="p-6 text-muted-foreground">Select an organization to continue.</div>;
   }
 
-  if (items === undefined) {
+  const { data: shoutouts } = useQuery(
+    orgId ? api.list_shoutouts.queries.list : null,
+    orgId ? { orgId } : "skip"
+  );
+
+  if (!shoutouts) {
     return (
       <div className="p-6">
         <div className="animate-pulse space-y-3">
@@ -30,7 +35,7 @@ export default function ListShoutoutsListShoutoutsPage() {
     );
   }
 
-  if (items.length === 0) {
+  if (shoutouts.length === 0) {
     return (
       <div className="p-6 text-center text-muted-foreground">
         <p className="text-lg mb-2">No items yet</p>
@@ -39,27 +44,24 @@ export default function ListShoutoutsListShoutoutsPage() {
     );
   }
 
-const { data: shoutouts } = useQuery(
-  orgId ? api.list_shoutouts.queries.list : null,
-  orgId ? { orgId } : "skip"
-);
-
-<Table>
-  <TableHeader>
-    <TableRow>
-      <TableCell>Shoutout ID</TableCell>
-      <TableCell>Creation Time</TableCell>
-      <TableCell>Organization ID</TableCell>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    {shoutouts?.map((shoutout) => (
-      <TableRow key={shoutout._id}>
-        <TableCell>{shoutout._id}</TableCell>
-        <TableCell>{new Date(shoutout._creationTime).toLocaleString()}</TableCell>
-        <TableCell>{shoutout.orgId}</TableCell>
-      </TableRow>
-    ))}
-  </TableBody>
-</Table>
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableCell>Shoutout ID</TableCell>
+          <TableCell>Creation Time</TableCell>
+          <TableCell>Organization ID</TableCell>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {shoutouts.map((shoutout: any) => (
+          <TableRow key={shoutout._id}>
+            <TableCell>{shoutout._id}</TableCell>
+            <TableCell>{new Date(shoutout._creationTime).toLocaleString()}</TableCell>
+            <TableCell>{shoutout.orgId}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
 }
