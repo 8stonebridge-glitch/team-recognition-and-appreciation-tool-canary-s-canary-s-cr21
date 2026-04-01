@@ -1,5 +1,6 @@
 "use client";
 
+export const dynamic = "force-dynamic";
 import { useAuth } from "@clerk/nextjs";
 import { Button, Card, CardContent, CardHeader } from "@aes/ui";
 

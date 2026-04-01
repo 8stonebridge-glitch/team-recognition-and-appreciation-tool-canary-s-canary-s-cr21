@@ -13,7 +13,7 @@ export const log = mutation({
     orgId: v.string(),
     metadata: v.optional(v.any()),
   },
-  handler: async (ctx, args) => {
+  handler: async (ctx: any, args: any) => {
     await ctx.db.insert("audit_logs", {
       ...args,
       timestamp: Date.now(),
@@ -29,10 +29,10 @@ export const list = query({
     orgId: v.string(),
     limit: v.optional(v.number()),
   },
-  handler: async (ctx, args) => {
+  handler: async (ctx: any, args: any) => {
     const logs = await ctx.db
       .query("audit_logs")
-      .withIndex("by_org", (q) => q.eq("orgId", args.orgId))
+      .withIndex("by_org", (q: any) => q.eq("orgId", args.orgId))
       .order("desc")
       .take(args.limit || 50);
     return logs;

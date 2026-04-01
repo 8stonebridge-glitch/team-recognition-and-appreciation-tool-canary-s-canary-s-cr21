@@ -1,5 +1,7 @@
 "use client";
 
+import { Table, TableBody, TableCell, TableHeader, TableRow } from "@aes/ui";
+export const dynamic = "force-dynamic";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { useAuth } from "@clerk/nextjs";

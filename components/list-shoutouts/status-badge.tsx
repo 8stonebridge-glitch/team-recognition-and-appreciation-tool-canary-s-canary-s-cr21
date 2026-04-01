@@ -1,5 +1,5 @@
 import React from 'react';
-import { Badge } from '@aes/ui';
+import { Badge } from "@aes/ui";
 
 /**
  * Props for the StatusBadge component.
